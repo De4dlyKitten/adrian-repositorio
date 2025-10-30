@@ -1,0 +1,91 @@
+---
+---
+
+<section id="inicio" class="min-h-screen flex items-center justify-center px-4 py-20">
+  <div class="max-w-7xl mx-auto text-center">
+    <div class="animate-float">
+      <h1 class="text-6xl md:text-8xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
+        ADRIAN PEREZ
+      </h1>
+    </div>
+    
+    <h2 class="text-2xl md:text-4xl text-yellow-400 light:text-yellow-600 font-bold mb-6">
+      ⚡ Ingeniero de Sistemas | Analista de Servidores y Datacenter | Especialista en Soporte IT
+    </h2>
+    
+    <p class="text-lg md:text-xl text-gray-300 light:text-gray-700 max-w-3xl mx-auto mb-8 leading-relaxed">
+      Especialista en infraestructura IT con más de 5 años de experiencia en administración de servidores, 
+      virtualización y soporte técnico de misión crítica. Actualmente ejerciendo operaciones de datacenter 
+      en el Sistema Nacional de Atención a Emergencias y Seguridad 9-1-1.
+    </p>
+    
+    <!-- LinkedIn Button -->
+    <div class="flex justify-center mb-12">
+      <a 
+        href="https://www.linkedin.com/in/adrian-pérez-de-la-rosa-405b57173/" 
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-3 px-6 py-3 bg-[#0077B5] hover:bg-[#005582] text-white font-bold rounded-lg hover:scale-105 transition-all shadow-lg hover:shadow-xl"
+      >
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        <span>Conectar en LinkedIn</span>
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-12">
+      <div class="bg-white/5 light:bg-white/80 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 hover:border-primary hover:scale-105 transition-all">
+        <div class="text-4xl font-black text-primary mb-2">5+</div>
+        <div class="text-sm text-gray-400 light:text-gray-600 uppercase">Años Experiencia</div>
+      </div>
+      <div class="bg-white/5 light:bg-white/80 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 hover:border-primary hover:scale-105 transition-all">
+        <div class="text-4xl font-black text-primary mb-2">500+</div>
+        <div class="text-sm text-gray-400 light:text-gray-600 uppercase">Usuarios</div>
+      </div>
+      <div class="bg-white/5 light:bg-white/80 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 hover:border-primary hover:scale-105 transition-all">
+        <div class="text-4xl font-black text-primary mb-2">4</div>
+        <div class="text-sm text-gray-400 light:text-gray-600 uppercase">Certificaciones</div>
+      </div>
+      <div class="bg-white/5 light:bg-white/80 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 hover:border-primary hover:scale-105 transition-all">
+        <div class="text-4xl font-black text-primary mb-2">24/7</div>
+        <div class="text-sm text-gray-400 light:text-gray-600 uppercase">Disponible</div>
+      </div>
+    </div>
+    
+    <!-- Botones de CTA -->
+    <div class="flex flex-col gap-6 items-center">
+      <!-- Botón para ir a descargas -->
+      <a href="#descargas" 
+         class="px-8 py-4 bg-white/10 backdrop-blur-lg border-2 border-accent text-white font-bold rounded-lg hover:bg-accent hover:text-dark hover:scale-105 transition-all">
+        📥 Descargar Recursos
+      </a>
+
+      <!-- Otros botones -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="mailto:adrianperezdelarosa@gmail.com" 
+           class="px-8 py-4 bg-gradient-to-r from-primary to-accent text-white font-bold rounded-lg hover:scale-105 hover:shadow-2xl hover:shadow-primary/50 transition-all">
+          📧 Enviar Email
+        </a>
+        <a href="tel:8299687979" 
+           class="px-8 py-4 bg-white/10 light:bg-white/80 backdrop-blur-lg border-2 border-primary text-white light:text-gray-900 font-bold rounded-lg hover:bg-primary hover:scale-105 transition-all">
+          📱 Llamar Ahora
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+</style>

@@ -1,0 +1,175 @@
+---
+const habilidades = [
+  { nombre: "VMware", icono: "☁️", nivel: 95, color: "#00F5FF" },
+  { nombre: "Active Dir", icono: "🗂️", nivel: 90, color: "#7B68EE" },
+  { nombre: "Win Server", icono: "🖥️", nivel: 90, color: "#FF2E97" },
+  { nombre: "Linux", icono: "🐧", nivel: 85, color: "#FFD700" },
+  { nombre: "M365", icono: "📧", nivel: 85, color: "#00F5FF" },
+  { nombre: "VoIP", icono: "📞", nivel: 80, color: "#7B68EE" },
+  { nombre: "Redes", icono: "🌐", nivel: 85, color: "#FF2E97" },
+  { nombre: "Virtual", icono: "💿", nivel: 95, color: "#00F5FF" },
+  { nombre: "CCTV", icono: "📹", nivel: 75, color: "#FFD700" },
+  { nombre: "Ticketing", icono: "🎫", nivel: 90, color: "#7B68EE" },
+  { nombre: "Seguridad", icono: "🔒", nivel: 85, color: "#FF2E97" },
+  { nombre: "Datacenter", icono: "🏢", nivel: 90, color: "#00F5FF" }
+];
+---
+
+<section id="habilidades" class="py-20 px-4 bg-black/20 dark:bg-black/20 light:bg-white/20">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="text-5xl">🛠️</span>
+      <h2 class="text-4xl md:text-5xl font-black text-white light:text-gray-900">HABILIDADES TÉCNICAS</h2>
+    </div>
+    
+    <div class="grid lg:grid-cols-2 gap-8 mb-12">
+      <!-- Gráfico Interactivo -->
+      <div class="bg-white/5 light:bg-white/80 backdrop-blur-lg border border-primary/20 rounded-2xl p-8">
+        <h3 class="text-2xl font-bold text-white light:text-gray-900 mb-6 text-center">📊 Nivel de Competencia</h3>
+        <div class="relative w-full h-[400px]" id="skills-chart">
+          <canvas id="skillsCanvas" class="w-full h-full"></canvas>
+        </div>
+      </div>
+      
+      <!-- Grid de habilidades -->
+      <div>
+        <div class="grid grid-cols-2 gap-4">
+          {habilidades.map((skill) => (
+            <div class="group bg-white/5 light:bg-white/80 backdrop-blur-lg border border-primary/20 rounded-xl p-4 text-center hover:border-primary hover:scale-105 hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 cursor-pointer">
+              <div class="text-4xl mb-2 group-hover:animate-bounce">
+                {skill.icono}
+              </div>
+              <div class="text-white light:text-gray-900 font-bold text-sm mb-2">
+                {skill.nombre}
+              </div>
+              <div class="w-full bg-gray-700/50 light:bg-gray-200 rounded-full h-2 mb-1">
+                <div 
+                  class="h-2 rounded-full transition-all duration-1000"
+                  style={`width: ${skill.nivel}%; background: ${skill.color};`}
+                ></div>
+              </div>
+              <div class="text-primary light:text-accent font-bold text-xs">
+                {skill.nivel}%
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ habilidades }}>
+  const canvas = document.getElementById('skillsCanvas');
+  const ctx = canvas?.getContext('2d');
+  
+  if (canvas && ctx) {
+    canvas.width = canvas.offsetWidth * 2;
+    canvas.height = canvas.offsetHeight * 2;
+    ctx.scale(2, 2);
+    
+    const centerX = canvas.offsetWidth / 2;
+    const centerY = canvas.offsetHeight / 2;
+    const radius = Math.min(centerX, centerY) - 40;
+    
+    function drawSpiderChart() {
+      ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+      
+      const numPoints = habilidades.length;
+      const angleStep = (Math.PI * 2) / numPoints;
+      
+      // Dibujar líneas de fondo (red)
+      ctx.strokeStyle = 'rgba(0, 245, 255, 0.1)';
+      ctx.lineWidth = 1;
+      
+      for (let level = 1; level <= 5; level++) {
+        ctx.beginPath();
+        for (let i = 0; i <= numPoints; i++) {
+          const angle = i * angleStep - Math.PI / 2;
+          const x = centerX + Math.cos(angle) * (radius * level / 5);
+          const y = centerY + Math.sin(angle) * (radius * level / 5);
+          
+          if (i === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      
+      // Dibujar líneas radiales
+      for (let i = 0; i < numPoints; i++) {
+        const angle = i * angleStep - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(
+          centerX + Math.cos(angle) * radius,
+          centerY + Math.sin(angle) * radius
+        );
+        ctx.stroke();
+      }
+      
+      // Dibujar datos de habilidades
+      ctx.beginPath();
+      ctx.strokeStyle = '#00F5FF';
+      ctx.fillStyle = 'rgba(0, 245, 255, 0.2)';
+      ctx.lineWidth = 3;
+      
+      for (let i = 0; i <= numPoints; i++) {
+        const skill = habilidades[i % numPoints];
+        const angle = i * angleStep - Math.PI / 2;
+        const distance = (skill.nivel / 100) * radius;
+        const x = centerX + Math.cos(angle) * distance;
+        const y = centerY + Math.sin(angle) * distance;
+        
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Dibujar puntos y etiquetas
+      for (let i = 0; i < numPoints; i++) {
+        const skill = habilidades[i];
+        const angle = i * angleStep - Math.PI / 2;
+        const distance = (skill.nivel / 100) * radius;
+        const x = centerX + Math.cos(angle) * distance;
+        const y = centerY + Math.sin(angle) * distance;
+        
+        // Punto
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = skill.color;
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        
+        // Etiqueta
+        const labelX = centerX + Math.cos(angle) * (radius + 25);
+        const labelY = centerY + Math.sin(angle) * (radius + 25);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px Space Grotesk';
+        ctx.textAlign = 'center';
+        ctx.fillText(skill.nombre, labelX, labelY);
+      }
+    }
+    
+    drawSpiderChart();
+    
+    // Redibujar cuando cambie el tamaño
+    window.addEventListener('resize', () => {
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+      ctx.scale(2, 2);
+      drawSpiderChart();
+    });
+  }
+</script>

@@ -1,0 +1,73 @@
+---
+const certificaciones = [
+  { nombre: "CompTIA A+", icono: "🎖️" },
+  { nombre: "ITIL 4", icono: "📋" },
+  { nombre: "Asterisk Cert", icono: "📞" },
+  { nombre: "Linux Pro", icono: "🐧" }
+];
+
+const educacion = [
+  {
+    titulo: "Ingeniería en Sistemas",
+    institucion: "UNAPEC",
+    periodo: "2018 - 2025"
+  },
+  {
+    titulo: "Tecnólogo en Seguridad Informática",
+    institucion: "ITLA",
+    periodo: "2020 - 2022"
+  }
+];
+---
+
+<section id="certificaciones" class="py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Certificaciones -->
+      <div>
+        <div class="flex items-center gap-4 mb-8">
+          <span class="text-5xl">🏆</span>
+          <h2 class="text-4xl font-black text-white">CERTIFICACIONES</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          {certificaciones.map((cert) => (
+            <div class="bg-gradient-to-br from-accent to-secondary rounded-xl p-6 text-center hover:scale-105 hover:rotate-2 transition-all duration-300 shadow-xl relative overflow-hidden">
+              <div class="absolute -top-10 -right-10 text-9xl opacity-10">✓</div>
+              <div class="text-6xl mb-3 relative z-10">
+                {cert.icono}
+              </div>
+              <div class="text-white font-bold text-lg relative z-10">
+                {cert.nombre}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <!-- Educación -->
+      <div>
+        <div class="flex items-center gap-4 mb-8">
+          <span class="text-5xl">🎓</span>
+          <h2 class="text-4xl font-black text-white">EDUCACIÓN</h2>
+        </div>
+        
+        <div class="space-y-4">
+          {educacion.map((edu) => (
+            <div class="bg-white/5 backdrop-blur-lg border-l-4 border-accent rounded-xl p-6 hover:bg-white/10 transition-all">
+              <h3 class="text-xl font-bold text-white mb-2">
+                {edu.titulo}
+              </h3>
+              <div class="text-accent font-semibold mb-1">
+                {edu.institucion}
+              </div>
+              <div class="text-gray-400 text-sm">
+                📅 {edu.periodo}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
