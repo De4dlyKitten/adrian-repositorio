@@ -10,12 +10,14 @@ const educacion = [
   {
     titulo: "Ingeniería en Sistemas",
     institucion: "UNAPEC",
-    periodo: "2018 - 2025"
+    periodo: "2018 - 2025",
+    imagen: "/titulo-universitario.jpg"
   },
   {
     titulo: "Tecnólogo en Seguridad Informática",
     institucion: "ITLA",
-    periodo: "2020 - 2022"
+    periodo: "2020 - 2022",
+    imagen: "/tecnologo-seguridad.jpg"
   }
 ];
 ---
@@ -25,14 +27,17 @@ const educacion = [
     <div class="grid md:grid-cols-2 gap-12">
       <!-- Certificaciones -->
       <div>
-        <div class="flex items-center gap-4 mb-8">
+        <div class="flex items-center gap-4 mb-8" data-aos="fade-right">
           <span class="text-5xl">🏆</span>
           <h2 class="text-4xl font-black text-white">CERTIFICACIONES</h2>
         </div>
-        
         <div class="grid grid-cols-2 gap-4">
-          {certificaciones.map((cert) => (
-            <div class="bg-gradient-to-br from-accent to-secondary rounded-xl p-6 text-center hover:scale-105 hover:rotate-2 transition-all duration-300 shadow-xl relative overflow-hidden">
+          {certificaciones.map((cert, index) => (
+            <div 
+              class="bg-gradient-to-br from-accent to-secondary rounded-xl p-6 text-center hover:scale-110 hover:rotate-3 hover:shadow-2xl hover:shadow-accent/50 hover:-translate-y-2 transition-all duration-300 shadow-xl relative overflow-hidden cursor-pointer"
+              data-aos="flip-left"
+              data-aos-delay={index * 100}
+            >
               <div class="absolute -top-10 -right-10 text-9xl opacity-10">✓</div>
               <div class="text-6xl mb-3 relative z-10">
                 {cert.icono}
@@ -47,15 +52,21 @@ const educacion = [
       
       <!-- Educación -->
       <div>
-        <div class="flex items-center gap-4 mb-8">
+        <div class="flex items-center gap-4 mb-8" data-aos="fade-left">
           <span class="text-5xl">🎓</span>
           <h2 class="text-4xl font-black text-white">EDUCACIÓN</h2>
         </div>
-        
         <div class="space-y-4">
-          {educacion.map((edu) => (
-            <div class="bg-white/5 backdrop-blur-lg border-l-4 border-accent rounded-xl p-6 hover:bg-white/10 transition-all">
-              <h3 class="text-xl font-bold text-white mb-2">
+          {educacion.map((edu, index) => (
+            <div 
+              class="bg-white/5 backdrop-blur-lg border-l-4 border-accent rounded-xl p-6 hover:bg-white/10 hover:border-primary hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-1 transition-all cursor-pointer"
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
+              data-img={edu.imagen}
+              onclick="showDiplomaModal(this.getAttribute('data-img'))"
+              style="user-select: none;"
+            >
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary">
                 {edu.titulo}
               </h3>
               <div class="text-accent font-semibold mb-1">
@@ -64,10 +75,42 @@ const educacion = [
               <div class="text-gray-400 text-sm">
                 📅 {edu.periodo}
               </div>
+              <div class="text-xs text-primary mt-1 underline hover:text-accent">Haz click para ver diploma</div>
             </div>
           ))}
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Modal diploma -->
+  <div 
+    id="diploma-modal" 
+    style="display:none;" 
+    class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-80 z-50 transition"
+    onclick="hideDiplomaModal()" 
+  >
+    <img 
+      id="diploma-img"
+      src="" 
+      alt="Diploma universitario" 
+      class="max-w-3xl w-full rounded-2xl shadow-2xl border-4 border-accent"
+      style="max-height:80vh;"
+      onclick="event.stopPropagation();"
+    />
+    <button 
+      class="absolute top-8 right-8 bg-black text-white rounded-full px-6 py-2 font-bold text-lg hover:bg-accent"
+      onclick="hideDiplomaModal();event.stopPropagation();"
+    >Cerrar</button>
+  </div>
 </section>
+
+<script is:global>
+function showDiplomaModal(imgUrl) {
+  document.getElementById('diploma-img').src = imgUrl;
+  document.getElementById('diploma-modal').style.display = 'flex';
+}
+function hideDiplomaModal() {
+  document.getElementById('diploma-modal').style.display = 'none';
+}
+</script>
